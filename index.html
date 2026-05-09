@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Arancio e Limone · Your Stay, Simplified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #F97316;
+    --coral-soft: #FFF1E6;
+    --coral-deep: #C2410C;
+    --ink: #0A0A0A;
+    --ink-soft: #1F1F1F;
+    --gray-1: #F5F5F4;
+    --gray-2: #E7E5E4;
+    --gray-3: #A8A29E;
+    --gray-4: #57534E;
+    --white: #FFFFFF;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --radius: 16px;
+    --shadow: 0 1px 3px rgba(10,10,10,0.04), 0 8px 24px rgba(10,10,10,0.06);
+    --shadow-lg: 0 4px 12px rgba(10,10,10,0.06), 0 20px 48px rgba(10,10,10,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: #EFEAE3;
+    font-family: var(--sans);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  .phone-frame {
+    max-width: 420px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (min-width: 640px) {
+    body { padding: 24px 0; }
+    .phone-frame { border-radius: 32px; min-height: calc(100vh - 48px); margin-bottom: 24px; }
+  }
+
+  /* TOPBAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-2);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  }
+  .lang-btn {
+    font-size: 11px; font-weight: 600; color: var(--gray-3);
+    background: transparent; border: none; padding: 6px 10px;
+    border-radius: 100px; letter-spacing: 0.04em; cursor: pointer;
+    font-family: var(--sans); transition: all 0.18s ease;
+  }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-btn.active { background: var(--ink); color: var(--white); }
+  .lang-divider { width: 1px; height: 14px; background: var(--gray-2); margin: 0 2px; }
+
+  /* HERO */
+  .hero { position: relative; height: 340px; overflow: hidden; color: white; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.85) 100%);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative; z-index: 2; height: 100%;
+    padding: 24px 22px 26px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--coral); background: rgba(0,0,0,0.55);
+    padding: 6px 12px; border-radius: 100px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    margin-bottom: 14px; width: fit-content;
+    border: 1px solid rgba(249,115,22,0.4);
+  }
+  .hero-tag::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--coral); box-shadow: 0 0 10px var(--coral);
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: 42px; font-weight: 600;
+    line-height: 1; letter-spacing: -0.02em; margin-bottom: 10px;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .hero-sub {
+    font-size: 14px; font-weight: 400;
+    color: rgba(255,255,255,0.94);
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    max-width: 320px;
+  }
+
+  /* PHOTO STRIP */
+  .photo-strip { background: var(--white); padding: 18px 20px 4px; }
+  .photo-strip-label {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gray-3); font-weight: 600; margin-bottom: 10px;
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 80px 80px;
+    gap: 4px; border-radius: 14px; overflow: hidden; height: 164px;
+  }
+  .photo-grid img {
+    width: 100%; height: 100%; object-fit: cover; cursor: pointer;
+    transition: transform 0.4s ease, opacity 0.2s;
+  }
+  .photo-grid img:hover { transform: scale(1.05); opacity: 0.92; }
+  .photo-grid .ph1 { grid-row: span 2; }
+
+  /* WELCOME */
+  .welcome { padding: 22px 20px 8px; background: var(--white); }
+  .welcome p {
+    font-family: var(--serif); font-size: 17px; font-weight: 300;
+    line-height: 1.5; color: var(--ink-soft); font-style: italic;
+  }
+  .welcome p::before {
+    content: ""; display: block; width: 32px; height: 2px;
+    background: var(--coral); margin-bottom: 14px;
+  }
+  .host-line {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 18px; font-size: 13px; color: var(--gray-4);
+  }
+  .host-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #F97316 0%, #C2410C 100%);
+    flex-shrink: 0; border: 2px solid var(--coral-soft);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-family: var(--serif); font-weight: 600; font-size: 14px;
+  }
+  .host-line b { color: var(--ink); font-weight: 600; }
+
+  /* TABS */
+  .tabs-scroll {
+    position: sticky; top: 47px; z-index: 40;
+    background: var(--white); border-bottom: 1px solid var(--gray-2);
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+  .tabs { display: flex; gap: 4px; padding: 10px 16px; min-width: max-content; }
+  .tab {
+    padding: 8px 14px; font-size: 13px; font-weight: 500;
+    color: var(--gray-4); background: transparent;
+    border: 1px solid transparent; border-radius: 100px;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.18s ease; font-family: var(--sans);
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { background: var(--ink); color: var(--white); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 28px 20px 100px; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-eyebrow {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--coral); margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: 30px; font-weight: 600;
+    letter-spacing: -0.02em; line-height: 1.05;
+    margin-bottom: 22px; color: var(--ink);
+  }
+  .section-title .light { font-weight: 300; font-style: italic; }
+  .section-intro { font-size: 14px; color: var(--gray-4); line-height: 1.6; margin-bottom: 24px; }
+
+  /* WIFI CARD */
+  .wifi-card {
+    background: var(--ink); color: white;
+    border-radius: var(--radius); padding: 24px;
+    margin-bottom: 14px; position: relative; overflow: hidden;
+  }
+  .wifi-card::before {
+    content: ""; position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, var(--coral) 0%, transparent 70%);
+    opacity: 0.35;
+  }
+  .wifi-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(249,115,22,0.18);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px; color: var(--coral);
+    position: relative; z-index: 1;
+  }
+  .wifi-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; opacity: 0.55; margin-bottom: 6px;
+  }
+  .wifi-value {
+    font-family: var(--serif); font-size: 22px; font-weight: 500;
+    letter-spacing: -0.01em; margin-bottom: 14px;
+    word-break: break-all; position: relative; z-index: 1;
+  }
+  .wifi-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; margin-bottom: 18px; }
+  .wifi-row:last-child { margin-bottom: 0; }
+  .copy-btn {
+    background: var(--coral); color: var(--ink); border: none;
+    padding: 8px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: transform 0.15s; font-family: var(--sans); white-space: nowrap;
+  }
+  .copy-btn:active { transform: scale(0.95); }
+  .copy-btn.copied { background: #10B981; color: white; }
+
+  /* INFO CARDS */
+  .info-card {
+    background: var(--white); border: 1px solid var(--gray-2);
+    border-radius: var(--radius); overflow: hidden; margin-bottom: 14px;
+  }
+  .info-row {
+    display: grid; grid-template-columns: 36px 1fr; gap: 14px;
+    padding: 16px 18px; align-items: flex-start;
+    border-bottom: 1px solid var(--gray-2);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--coral-soft); color: var(--coral-deep);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 18px;
+  }
+  .info-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--gray-3); margin-bottom: 3px;
+  }
+  .info-value { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .info-value small { display: block; font-weight: 400; color: var(--gray-4); font-size: 13px; margin-top: 2px; }
+
+  /* HOST TODO BOX (only in working version) */
+  .host-todo {
+    background: #FEF3C7;
+    border: 1px dashed #D97706;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #92400E;
+    margin: 6px 0;
+    line-height: 1.4;
+  }
+  .host-todo b { display: block; font-weight: 700; margin-bottom: 2px; letter-spacing: 0.04em; }
+
+  /* ACCORDION */
+  .accordion {
+    background: var(--white); border: 1px solid var(--gray-2);
+    border-radius: var(--radius); margin-bottom: 10px; overflow: hidden;
+  }
+  .acc-trigger {
+    width: 100%; background: none; border: none;
+    padding: 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    text-align: left; cursor: pointer; font-family: var(--sans);
+    font-size: 15px; font-weight: 600; color: var(--ink); gap: 10px;
+  }
+  .acc-trigger > span:first-child { display: flex; align-items: center; flex: 1; }
+  .acc-trigger .num {
+    font-family: var(--serif); color: var(--coral);
+    font-style: italic; font-weight: 400;
+    margin-right: 12px; font-size: 18px;
+  }
+  .acc-chevron { transition: transform 0.25s; flex-shrink: 0; color: var(--gray-3); }
+  .accordion.open .acc-chevron { transform: rotate(180deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .accordion.open .acc-body { max-height: 1500px; }
+  .acc-body-inner { padding: 0 18px 20px; font-size: 14px; color: var(--gray-4); line-height: 1.6; }
+  .acc-body-inner ul { margin: 8px 0; padding-left: 18px; }
+  .acc-body-inner li { margin-bottom: 6px; }
+  .acc-body-inner b { color: var(--ink); }
+
+  /* PLACE CARDS */
+  .place {
+    background: var(--white); border: 1px solid var(--gray-2);
+    border-radius: var(--radius); margin-bottom: 16px;
+    overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .place:hover { border-color: var(--coral); box-shadow: var(--shadow); }
+  .place-img-wrap {
+    position: relative; width: 100%; height: 180px; overflow: hidden;
+    background: linear-gradient(135deg, var(--coral-soft), var(--coral));
+  }
+  .place-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .place:hover .place-img-wrap img { transform: scale(1.04); }
+  .place-img-badge {
+    position: absolute; top: 12px; left: 12px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--coral-deep);
+    background: white; padding: 5px 9px; border-radius: 6px; z-index: 2;
+  }
+  .place-img-meta {
+    position: absolute; bottom: 10px; right: 12px;
+    color: white; font-size: 11px; font-weight: 500;
+    background: rgba(0,0,0,0.6);
+    padding: 4px 10px; border-radius: 100px;
+    backdrop-filter: blur(8px); z-index: 2;
+  }
+  .place-body { padding: 16px 18px; }
+  .place-name {
+    font-family: var(--serif); font-size: 20px; font-weight: 600;
+    line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 6px;
+  }
+  .place-meta {
+    font-size: 12px; color: var(--gray-3); margin-bottom: 10px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .place-meta .dot { color: var(--gray-2); }
+  .place-desc { font-size: 14px; color: var(--gray-4); line-height: 1.5; margin-bottom: 12px; }
+  .place-tip {
+    background: var(--coral-soft); border-left: 2px solid var(--coral);
+    padding: 10px 12px; border-radius: 4px;
+    font-size: 13px; color: var(--ink-soft); line-height: 1.45;
+  }
+  .place-tip b { color: var(--coral-deep); font-weight: 600; }
+  .place-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .place-action {
+    flex: 1; padding: 9px;
+    border: 1px solid var(--gray-2); background: var(--white);
+    border-radius: 10px; font-size: 12px; font-weight: 500;
+    color: var(--ink); text-decoration: none; text-align: center;
+    cursor: pointer; transition: all 0.15s; font-family: var(--sans);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .place-action:hover { background: var(--ink); color: white; border-color: var(--ink); }
+
+  /* CATEGORY HEADER */
+  .cat-header { margin: 28px 0 16px; display: flex; align-items: center; gap: 10px; }
+  .cat-header:first-of-type { margin-top: 0; }
+  .cat-header h3 {
+    font-family: var(--serif); font-size: 20px; font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .cat-line { flex: 1; height: 1px; background: var(--gray-2); }
+
+  /* EMERGENCY */
+  .emergency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .emergency {
+    background: var(--white); border: 1px solid var(--gray-2);
+    border-radius: 12px; padding: 14px;
+    text-decoration: none; color: var(--ink);
+    transition: all 0.15s; display: block;
+  }
+  .emergency:hover { border-color: var(--coral); background: var(--coral-soft); }
+  .emergency-num {
+    font-family: var(--serif); font-size: 26px; font-weight: 700;
+    color: var(--coral-deep); line-height: 1; margin-bottom: 4px;
+  }
+  .emergency-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--gray-4);
+  }
+
+  /* PRO TIP */
+  .pro-tip {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
+    color: white; border-radius: var(--radius);
+    padding: 22px; margin: 18px 0;
+    position: relative; overflow: hidden;
+  }
+  .pro-tip::before {
+    content: "★"; position: absolute;
+    top: -10px; right: 16px;
+    font-size: 110px; color: var(--coral);
+    opacity: 0.18; line-height: 1;
+  }
+  .pro-tip-label {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--coral); font-weight: 600; margin-bottom: 8px;
+  }
+  .pro-tip-text {
+    font-family: var(--serif); font-size: 17px; font-weight: 400;
+    line-height: 1.4; position: relative; z-index: 1;
+  }
+
+  /* QUICK GRID */
+  .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+  .quick {
+    background: var(--white); border: 1px solid var(--gray-2);
+    border-radius: var(--radius); padding: 16px;
+    cursor: pointer; transition: all 0.18s;
+    text-align: left; font-family: var(--sans);
+  }
+  .quick:hover { border-color: var(--coral); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .quick-icon {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: var(--coral-soft); color: var(--coral-deep);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .quick-title { font-size: 14px; font-weight: 600; line-height: 1.2; margin-bottom: 2px; color: var(--ink); }
+  .quick-sub { font-size: 12px; color: var(--gray-3); }
+
+  /* CITY BANNER */
+  .city-banner {
+    position: relative; height: 160px;
+    border-radius: var(--radius); overflow: hidden;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #1F1F1F, #0A0A0A);
+  }
+  .city-banner img { width: 100%; height: 100%; object-fit: cover; }
+  .city-banner-content {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.3) 100%);
+    color: white; padding: 18px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .city-banner-eyebrow {
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--coral); font-weight: 700; margin-bottom: 4px;
+  }
+  .city-banner-title {
+    font-family: var(--serif); font-size: 22px; font-weight: 600;
+    line-height: 1.1; letter-spacing: -0.01em;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 32px 20px 40px; text-align: center;
+    background: var(--gray-1); border-top: 1px solid var(--gray-2);
+  }
+  .footer-tagline {
+    font-size: 11px; letter-spacing: 0.22em;
+    color: var(--gray-3); font-weight: 600;
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  .footer-credit { font-size: 11px; color: var(--gray-3); line-height: 1.6; }
+  .footer-credit b { color: var(--ink-soft); font-weight: 700; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--ink); color: white;
+    padding: 12px 20px; border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92); z-index: 1000;
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; cursor: zoom-out;
+  }
+  .lightbox.show { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; }
+  .lightbox-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); color: white;
+    border: none; cursor: pointer; font-size: 20px;
+    backdrop-filter: blur(8px);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="lang-btn active" data-lang="it" onclick="setLang('it')">IT</button>
+    <span class="lang-divider"></span>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <span class="lang-divider"></span>
+    <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1602423105495-1c917d2986ea?w=1200&q=80&auto=format" alt="Lecce barocca">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag" data-i18n="hero_tag">Arancio e Limone · Lecce</span>
+      <h1 data-i18n="hero_title">Benvenuto<br>nel Salento.</h1>
+      <div class="hero-sub" data-i18n="hero_sub">Garden &amp; Rooftop Oasis nel cuore di Lecce.</div>
+    </div>
+  </div>
+
+  <!-- PHOTO STRIP -->
+  <div class="photo-strip">
+    <div class="photo-strip-label" data-i18n="photo_label">La tua casa per il soggiorno</div>
+    <div class="photo-grid">
+      <img class="ph1" src="https://images.unsplash.com/photo-1631049552240-59c37f38802b?w=900&q=80&auto=format" alt="Patio" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=720&q=80&auto=format" alt="Camera" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=720&q=80&auto=format" alt="Soggiorno" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=720&q=80&auto=format" alt="Cucina" onclick="openLightbox(this.src)">
+      <img src="https://images.unsplash.com/photo-1564540583246-934409427776?w=720&q=80&auto=format" alt="Bagno" onclick="openLightbox(this.src)">
+    </div>
+  </div>
+
+  <!-- WELCOME -->
+  <div class="welcome">
+    <p data-i18n="welcome_text">Siamo felici di averti qui. Abbiamo preparato questa guida per rendere il tuo soggiorno semplice e indimenticabile — dal Wi-Fi alla migliore pasticciotteria della città.</p>
+    <div class="host-line">
+      <div class="host-avatar">A</div>
+      <div data-i18n="welcome_host">Il tuo host: <b>[NOME HOST]</b> · risponde rapidamente</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <nav class="tabs-scroll">
+    <div class="tabs">
+      <button class="tab active" data-tab="essentials" data-i18n="tab_essentials">Essenziali</button>
+      <button class="tab" data-tab="house" data-i18n="tab_house">La Casa</button>
+      <button class="tab" data-tab="eat" data-i18n="tab_eat">Mangiare</button>
+      <button class="tab" data-tab="see" data-i18n="tab_see">Da Vedere</button>
+      <button class="tab" data-tab="around" data-i18n="tab_around">Servizi</button>
+      <button class="tab" data-tab="emergency" data-i18n="tab_emergency">Emergenze</button>
+    </div>
+  </nav>
+
+  <!-- ============ ESSENZIALI ============ -->
+  <section class="section active" id="essentials">
+    <div class="section-eyebrow" data-i18n="ess_eyebrow">Inizia da qui</div>
+    <h2 class="section-title" data-i18n="ess_title">Le <span class="light">cose</span> essenziali</h2>
+
+    <div class="wifi-card">
+      <div class="wifi-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/><path d="M2 9.5a15 15 0 0 1 20 0"/></svg>
+      </div>
+      <div class="wifi-row">
+        <div>
+          <div class="wifi-label" data-i18n="wifi_network">Rete Wi-Fi</div>
+          <div class="wifi-value">[NOME RETE]</div>
+        </div>
+        <button class="copy-btn" data-i18n="copy" onclick="copyText('[NOME RETE]', this)">Copia</button>
+      </div>
+      <div class="wifi-row">
+        <div>
+          <div class="wifi-label" data-i18n="wifi_password">Password</div>
+          <div class="wifi-value">[PASSWORD]</div>
+        </div>
+        <button class="copy-btn" data-i18n="copy" onclick="copyText('[PASSWORD]', this)">Copia</button>
+      </div>
+    </div>
+
+    <div class="host-todo">
+      <b>⚠ HOST – DA COMPLETARE</b>
+      Sostituisci [NOME RETE] e [PASSWORD] con i dati reali della tua connessione Wi-Fi.
+    </div>
+
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="checkin_label">Check-in / Check-out</div>
+          <div class="info-value" data-i18n="checkin_value">15:00 — 22:00<small>Check-out 08:00 — 10:00</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="address_label">Indirizzo</div>
+          <div class="info-value" data-i18n="address_value">Via Antonio Zimbalo, 28<small>73100 Lecce (LE) · 1,4 km dal centro</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3v-3.5C3 12 4 11 5.5 11h13C20 11 21 12 21 13.5V17h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="parking_label_top">Parcheggio</div>
+          <div class="info-value" data-i18n="parking_value_top">Gratuito presso la struttura<small>Indipendente, segui le indicazioni dell'host</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pro-tip">
+      <div class="pro-tip-label" data-i18n="protip_label">Pro tip</div>
+      <div class="pro-tip-text" data-i18n="protip_text">Sei a 20 minuti a piedi dal cuore barocco di Lecce. Goditi la passeggiata serale: la pietra leccese si accende d'oro al tramonto.</div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick" onclick="showTab('house')">
+        <div class="quick-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <div class="quick-title" data-i18n="quick_house_title">La casa</div>
+        <div class="quick-sub" data-i18n="quick_house_sub">Come funziona tutto</div>
+      </button>
+      <button class="quick" onclick="showTab('eat')">
+        <div class="quick-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+        </div>
+        <div class="quick-title" data-i18n="quick_eat_title">Mangiare</div>
+        <div class="quick-sub" data-i18n="quick_eat_sub">I nostri preferiti</div>
+      </button>
+      <button class="quick" onclick="showTab('see')">
+        <div class="quick-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="quick-title" data-i18n="quick_see_title">Da vedere</div>
+        <div class="quick-sub" data-i18n="quick_see_sub">A piedi da qui</div>
+      </button>
+      <button class="quick" onclick="showTab('emergency')">
+        <div class="quick-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="quick-title" data-i18n="quick_emerg_title">Emergenze</div>
+        <div class="quick-sub" data-i18n="quick_emerg_sub">Numeri utili</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ LA CASA ============ -->
+  <section class="section" id="house">
+    <div class="section-eyebrow" data-i18n="house_eyebrow">Come vivere la casa</div>
+    <h2 class="section-title" data-i18n="house_title">La <span class="light">casa</span> nel dettaglio</h2>
+
+    <p class="section-intro" data-i18n="house_intro">Tutto quello che ti serve sapere per goderti l'appartamento. Tocca ogni voce per aprirla.</p>
+
+    <div class="accordion open">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <span><span class="num">01</span><span data-i18n="acc1_title">Aria condizionata</span></span>
+        <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body"><div class="acc-body-inner" data-i18n="acc1_body">
+        L'A/C è indipendente in ogni stanza. Punta il telecomando verso lo split e premi <b>ON/OFF</b>. Ti consigliamo di impostare la temperatura tra <b>22°C e 25°C</b> per il massimo comfort.
+        <ul>
+          <li>💡 Spegnila quando esci — fa bene al pianeta</li>
+          <li>🌡️ Modalità "Cool" in estate, "Heat" in inverno</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <span><span class="num">02</span><span data-i18n="acc2_title">Cucina</span></span>
+        <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body"><div class="acc-body-inner" data-i18n="acc2_body">
+        La cucina è completamente attrezzata:
+        <ul>
+          <li>Frigorifero, forno, piano cottura, microonde</li>
+          <li>Macchina del caffè e bollitore elettrico</li>
+          <li>Stoviglie, posate e bicchieri per 2 persone</li>
+          <li>Tavolo da pranzo interno + zona pranzo all'aperto</li>
+        </ul>
+        <b>☕ Caffè e zucchero</b> sono nella dispensa per la prima colazione — buon risveglio!
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <span><span class="num">03</span><span data-i18n="acc3_title">Lavatrice e biancheria</span></span>
+        <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body"><div class="acc-body-inner" data-i18n="acc3_body">
+        Lavatrice disponibile. Il detersivo è sopra l'elettrodomestico. Per soggiorni di più di 5 notti, asciugamani e lenzuola puliti su richiesta.
+        <ul>
+          <li><b>Programma consigliato:</b> 30°C cotone, 1h</li>
+          <li><b>Stendere:</b> sul terrazzo (chiedi all'host dove)</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <span><span class="num">04</span><span data-i18n="acc4_title">Giardino &amp; Rooftop</span></span>
+        <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body"><div class="acc-body-inner" data-i18n="acc4_body">
+        Hai accesso a <b>giardino privato</b> e a un <b>rooftop</b> panoramico. Sono il cuore di questa casa — sfruttali al massimo:
+        <ul>
+          <li>🌅 Colazione in giardino al mattino</li>
+          <li>🌙 Aperitivo sul rooftop al tramonto</li>
+          <li>🔇 Silenzio dopo le 22:30 per rispetto dei vicini</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <span><span class="num">05</span><span data-i18n="acc5_title">Raccolta differenziata</span></span>
+        <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body"><div class="acc-body-inner" data-i18n="acc5_body">
+        A Lecce la raccolta è porta-a-porta. I bidoni colorati sono in cucina/balcone:
+        <ul>
+          <li><b>Grigio</b> — indifferenziato</li>
+          <li><b>Giallo</b> — plastica e lattine</li>
+          <li><b>Blu</b> — carta e cartone</li>
+          <li><b>Verde</b> — vetro</li>
+          <li><b>Marrone</b> — organico</li>
+        </ul>
+        I sacchi vanno esposti la sera precedente la raccolta. Chiedi all'host il calendario.
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <span><span class="num">06</span><span data-i18n="acc6_title">Animali domestici</span></span>
+        <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body"><div class="acc-body-inner" data-i18n="acc6_body">
+        Il tuo amico a 4 zampe è benvenuto, gratis su richiesta. Nelle vicinanze trovi il <b>Parco di Belloluogo</b> per le passeggiate — circa 10 min a piedi.
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <span><span class="num">07</span><span data-i18n="acc7_title">Regole della casa</span></span>
+        <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body"><div class="acc-body-inner" data-i18n="acc7_body">
+        <ul>
+          <li>🚭 Vietato fumare all'interno</li>
+          <li>🎉 Niente feste o eventi</li>
+          <li>🌙 Silenzio dopo le 22:30</li>
+          <li>🔑 Riconsegna le chiavi come concordato con l'host</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <span><span class="num">08</span><span data-i18n="acc8_title">Prima di partire</span></span>
+        <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body"><div class="acc-body-inner" data-i18n="acc8_body">
+        Non serve fare le pulizie. Ti chiediamo solo di:
+        <ul>
+          <li>Buttare i rifiuti negli appositi cassonetti</li>
+          <li>Spegnere AC, luci e elettrodomestici</li>
+          <li>Chiudere le finestre</li>
+          <li>Lasciare le chiavi come concordato</li>
+        </ul>
+        Speriamo che tu abbia passato dei giorni indimenticabili. Una recensione su Booking ci aiuterebbe tantissimo ❤
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ MANGIARE ============ -->
+  <section class="section" id="eat">
+    <div class="section-eyebrow" data-i18n="eat_eyebrow">Salento · Cucina di terra e di mare</div>
+    <h2 class="section-title" data-i18n="eat_title">Dove <span class="light">mangiare</span> davvero bene.</h2>
+
+    <div class="city-banner">
+      <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=1200&q=80&auto=format" alt="Cucina salentina">
+      <div class="city-banner-content">
+        <div class="city-banner-eyebrow" data-i18n="eat_banner_eyebrow">Cucina salentina</div>
+        <div class="city-banner-title" data-i18n="eat_banner_title">Pasticciotto, ciceri e tria,<br>pucce, taieddhra.</div>
+      </div>
+    </div>
+
+    <p class="section-intro" data-i18n="eat_intro">Sei nel cuore del Salento. Ecco gli indirizzi che noi locali frequentiamo davvero — niente trappole per turisti.</p>
+
+    <div class="cat-header"><h3 data-i18n="eat_cat1">A 5 minuti da casa</h3><div class="cat-line"></div></div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80&auto=format" alt="Trattoria Rusticus" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_local">A 1 minuto</span>
+        <span class="place-img-meta" data-i18n="meta_rusticus">🚶 100 m · €€</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name">Rusticus</div>
+        <div class="place-meta"><span data-i18n="salento_cuisine">Cucina salentina</span><span class="dot">·</span><span data-i18n="local_pick">Consiglio dell'host</span></div>
+        <div class="place-desc" data-i18n="rusticus_desc">A 1 minuto da casa. Cucina salentina genuina, perfetta per la prima cena del soggiorno. Atmosfera familiare, prezzi onesti.</div>
+        <div class="place-tip" data-i18n="rusticus_tip"><b>Ordina:</b> ciceri e tria + un calice di Negroamaro. Prenota, soprattutto nel weekend.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Rusticus+Lecce+Via+Zimbalo" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&q=80&auto=format" alt="Dadivino Wine Bar" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_aperitivo">Aperitivo</span>
+        <span class="place-img-meta" data-i18n="meta_dadivino">🚶 300 m · €€</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name">Dadivino Wine Bar</div>
+        <div class="place-meta"><span data-i18n="wine_bar">Wine bar</span><span class="dot">·</span><span data-i18n="apulian_wines">Vini pugliesi</span></div>
+        <div class="place-desc" data-i18n="dadivino_desc">Wine bar curato a 4 minuti a piedi. Selezione di vini pugliesi naturali e taglieri di formaggi e salumi locali.</div>
+        <div class="place-tip" data-i18n="dadivino_tip"><b>Ordina:</b> tagliere misto Salento + Primitivo di Manduria. Atmosfera serale rilassata.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Dadivino+Wine+Bar+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1494314671902-399b18174975?w=900&q=80&auto=format" alt="Rooster Brunch" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_brunch">Brunch</span>
+        <span class="place-img-meta" data-i18n="meta_rooster">🚶 500 m · €€</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name">Rooster</div>
+        <div class="place-meta"><span data-i18n="brunch_breakfast">Brunch &amp; colazioni</span><span class="dot">·</span><span data-i18n="specialty_coffee">Caffè di specialità</span></div>
+        <div class="place-desc" data-i18n="rooster_desc">Brunch e colazioni in stile internazionale, ottimo caffè di specialità. Ideale per ricaricarsi prima di esplorare Lecce.</div>
+        <div class="place-tip" data-i18n="rooster_tip"><b>Ordina:</b> avocado toast + flat white. Perfetto al mattino, anche per chi è in smartworking.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Rooster+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-header"><h3 data-i18n="eat_cat2">Tradizione salentina (vale il viaggio)</h3><div class="cat-line"></div></div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80&auto=format" alt="Pasticciotto leccese" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_iconic">Iconico</span>
+        <span class="place-img-meta" data-i18n="meta_natale">🚶 1,5 km · €</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name">Pasticceria Natale</div>
+        <div class="place-meta"><span data-i18n="historic_pastry">Pasticceria storica</span><span class="dot">·</span><span data-i18n="since_1956">Dal 1956</span></div>
+        <div class="place-desc" data-i18n="natale_desc">Il pasticciotto leccese DOC. Una tappa obbligata: pasta frolla calda, crema pasticcera, profumo di mandorle. Fatto a regola d'arte da generazioni.</div>
+        <div class="place-tip" data-i18n="natale_tip"><b>Ordina:</b> pasticciotto classico caldo + caffè in ghiaccio con latte di mandorla. Il rito leccese del mattino.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Pasticceria+Natale+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=900&q=80&auto=format" alt="Alle Due Corti" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_historic">Storica</span>
+        <span class="place-img-meta" data-i18n="meta_2corti">🚶 1,7 km · €€€</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name">Alle Due Corti</div>
+        <div class="place-meta"><span data-i18n="salento_tradition">Tradizione salentina</span><span class="dot">·</span><span data-i18n="historic_center">Centro storico</span></div>
+        <div class="place-desc" data-i18n="2corti_desc">Tradizione salentina pura nel cuore del centro storico. Ricette antiche servite come una volta: ciceri e tria, sagne 'ncannulate, taieddhra di riso patate e cozze.</div>
+        <div class="place-tip" data-i18n="2corti_tip"><b>Ordina:</b> taieddhra + sagne 'ncannulate al sugo. Prenota sempre, sabato e domenica imperdibile.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Alle+Due+Corti+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+          <a class="place-action" href="tel:+390832242223" data-i18n="action_book">📞 Prenota</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=900&q=80&auto=format" alt="Quanto Basta" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_cocktail">Cocktail</span>
+        <span class="place-img-meta" data-i18n="meta_qb">🚶 1,7 km · €€</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name">Quanto Basta</div>
+        <div class="place-meta"><span data-i18n="cocktail_bar">Cocktail bar</span><span class="dot">·</span><span data-i18n="after_dinner">Dopocena</span></div>
+        <div class="place-desc" data-i18n="qb_desc">Uno dei migliori cocktail bar del Sud Italia. Drink list creativa, mixology di livello, ambiente curato. Per dopocena in centro storico.</div>
+        <div class="place-tip" data-i18n="qb_tip"><b>Ordina:</b> chiedi al bartender un signature drink — sanno il fatto loro. Aperti tardi.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Quanto+Basta+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pro-tip">
+      <div class="pro-tip-label" data-i18n="protip_wine_label">I vini del Salento</div>
+      <div class="pro-tip-text" data-i18n="protip_wine_text">Da provare: <b>Negroamaro</b> e <b>Primitivo di Manduria</b>, i due grandi rossi di Puglia. Tra i bianchi cerca il <b>Verdeca</b>. Tra i rosati il <b>Five Roses</b>.</div>
+    </div>
+  </section>
+
+  <!-- ============ DA VEDERE ============ -->
+  <section class="section" id="see">
+    <div class="section-eyebrow" data-i18n="see_eyebrow">Lecce barocca · Salento</div>
+    <h2 class="section-title" data-i18n="see_title">Cosa <span class="light">vedere</span> a Lecce.</h2>
+
+    <div class="city-banner">
+      <img src="https://images.unsplash.com/photo-1602423105495-1c917d2986ea?w=1200&q=80&auto=format" alt="Lecce">
+      <div class="city-banner-content">
+        <div class="city-banner-eyebrow" data-i18n="see_banner_eyebrow">La Firenze del Sud</div>
+        <div class="city-banner-title" data-i18n="see_banner_title">Lecce a piedi.<br>Tutto in 1 giorno.</div>
+      </div>
+    </div>
+
+    <p class="section-intro" data-i18n="see_intro">L'appartamento è a 1,4 km dal centro storico. Tutto il meglio di Lecce si gira a piedi — la pietra leccese al tramonto è un'esperienza imperdibile.</p>
+
+    <div class="cat-header"><h3 data-i18n="see_cat1">Imperdibili in centro</h3><div class="cat-line"></div></div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1602423105495-1c917d2986ea?w=900&q=80&auto=format" alt="Piazza del Duomo Lecce" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_must">Imperdibile</span>
+        <span class="place-img-meta" data-i18n="meta_duomo">🚶 1,7 km</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name" data-i18n="duomo_name">Piazza del Duomo</div>
+        <div class="place-meta"><span data-i18n="baroque">Barocco</span><span class="dot">·</span><span data-i18n="historic_center">Centro storico</span></div>
+        <div class="place-desc" data-i18n="duomo_desc">La piazza chiusa più scenografica d'Italia. Cattedrale, Campanile, Palazzo Vescovile e Seminario in pietra leccese. Magica al tramonto e di sera illuminata.</div>
+        <div class="place-tip" data-i18n="duomo_tip"><b>Tip:</b> arrivaci poco prima del tramonto. La luce dorata sulla pietra è un momento da ricordare.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Piazza+del+Duomo+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?w=900&q=80&auto=format" alt="Basilica Santa Croce" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_iconic">Iconica</span>
+        <span class="place-img-meta" data-i18n="meta_santacroce">🚶 1,8 km</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name" data-i18n="santacroce_name">Basilica di Santa Croce</div>
+        <div class="place-meta"><span data-i18n="leccese_baroque">Barocco leccese</span><span class="dot">·</span><span data-i18n="century_16_17">XVI-XVII sec.</span></div>
+        <div class="place-desc" data-i18n="santacroce_desc">Capolavoro assoluto del Barocco leccese. La facciata è uno dei monumenti più fotografati del Sud Italia: due secoli di scalpellini, una sinfonia di pietra.</div>
+        <div class="place-tip" data-i18n="santacroce_tip"><b>Tip:</b> osserva la facciata in dettaglio — animali, mostri, simboli esoterici nascosti tra le decorazioni.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Basilica+Santa+Croce+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1591289009723-aef022d3a9e7?w=900&q=80&auto=format" alt="Anfiteatro Romano Lecce" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_historic">Storico</span>
+        <span class="place-img-meta" data-i18n="meta_anfiteatro">🚶 1,9 km</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name" data-i18n="anfiteatro_name">Anfiteatro Romano &amp; Piazza Sant'Oronzo</div>
+        <div class="place-meta"><span data-i18n="roman_era">Età romana</span><span class="dot">·</span><span data-i18n="century_2">II sec. d.C.</span></div>
+        <div class="place-desc" data-i18n="anfiteatro_desc">L'Anfiteatro romano (II sec. d.C.) emerso parzialmente nel cuore del centro storico, accanto alla colonna di Sant'Oronzo. Foto perfetta del passato che incontra il presente.</div>
+        <div class="place-tip" data-i18n="anfiteatro_tip"><b>Tip:</b> la sera ci sono spesso eventi culturali e concerti dentro l'arena. Controlla il calendario comunale.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Piazza+Sant+Oronzo+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1564417947365-8dbc9d0e718e?w=900&q=80&auto=format" alt="Castello Carlo V" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_hidden">Da scoprire</span>
+        <span class="place-img-meta" data-i18n="meta_castello">🚶 2,1 km</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name" data-i18n="castello_name">Castello di Carlo V</div>
+        <div class="place-meta"><span data-i18n="century_16">XVI sec.</span><span class="dot">·</span><span data-i18n="exhibitions">Mostre</span></div>
+        <div class="place-desc" data-i18n="castello_desc">La fortezza cinquecentesca voluta da Carlo V protegge la città. Ospita mostre temporanee e il MUST (Museo Storico).</div>
+        <div class="place-tip" data-i18n="castello_tip"><b>Tip:</b> in estate il cortile diventa una location magica per concerti serali.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Castello+Carlo+V+Lecce" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-header"><h3 data-i18n="see_cat2">Le spiagge migliori del Salento</h3><div class="cat-line"></div></div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1563299796-17596ed6b017?w=900&q=80&auto=format" alt="Torre dell'Orso" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_beach">Spiaggia</span>
+        <span class="place-img-meta" data-i18n="meta_orso">🚗 30 km · 35 min</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name" data-i18n="orso_name">Torre dell'Orso</div>
+        <div class="place-meta"><span data-i18n="adriatic">Costa adriatica</span><span class="dot">·</span><span data-i18n="white_sand">Sabbia bianca</span></div>
+        <div class="place-desc" data-i18n="orso_desc">Sabbia bianca finissima, mare cristallino, gli scogli delle "Due Sorelle". La spiaggia simbolo del Salento adriatico.</div>
+        <div class="place-tip" data-i18n="orso_tip"><b>Tip:</b> arriva entro le 9 in alta stagione per parcheggiare. Lido o spiaggia libera, decidi tu.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Torre+dell+Orso" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1518790152-5063a45fdebd?w=900&q=80&auto=format" alt="Otranto" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_iconic">Iconica</span>
+        <span class="place-img-meta" data-i18n="meta_otranto">🚗 45 km · 50 min</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name" data-i18n="otranto_name">Otranto &amp; Baia dei Turchi</div>
+        <div class="place-meta"><span data-i18n="seaside_town">Borgo di mare</span><span class="dot">·</span><span data-i18n="bay">Baia naturale</span></div>
+        <div class="place-desc" data-i18n="otranto_desc">Borgo bianco fortificato sulla costa adriatica + una delle baie più belle d'Italia, raggiungibile dalla pineta. Acqua trasparente, fondale di sabbia e roccia.</div>
+        <div class="place-tip" data-i18n="otranto_tip"><b>Tip:</b> visita prima il centro di Otranto al mattino (cattedrale, mosaico medievale, castello), poi pomeriggio in spiaggia.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Baia+dei+Turchi+Otranto" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80&auto=format" alt="Punta Prosciutto" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_top">Top</span>
+        <span class="place-img-meta" data-i18n="meta_prosciutto">🚗 60 km · 1h</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name" data-i18n="prosciutto_name">Punta Prosciutto</div>
+        <div class="place-meta"><span data-i18n="ionian">Costa ionica</span><span class="dot">·</span><span data-i18n="caribbean_sea">Mare caraibico</span></div>
+        <div class="place-desc" data-i18n="prosciutto_desc">I "Caraibi del Salento". Acqua bassa, sabbia bianchissima, mare turchese. La spiaggia ionica più amata.</div>
+        <div class="place-tip" data-i18n="prosciutto_tip"><b>Tip:</b> mattina presto o tardo pomeriggio in alta stagione. La luce calda del tramonto è da cartolina.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Punta+Prosciutto" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="place">
+      <div class="place-img-wrap">
+        <img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=900&q=80&auto=format" alt="Gallipoli" loading="lazy">
+        <span class="place-img-badge" data-i18n="badge_charm">Borgo</span>
+        <span class="place-img-meta" data-i18n="meta_gallipoli">🚗 40 km · 45 min</span>
+      </div>
+      <div class="place-body">
+        <div class="place-name" data-i18n="gallipoli_name">Gallipoli centro storico</div>
+        <div class="place-meta"><span data-i18n="fortified_island">Isola fortificata</span><span class="dot">·</span><span data-i18n="sunset">Tramonti</span></div>
+        <div class="place-desc" data-i18n="gallipoli_desc">L'isola fortificata, città vecchia su un'isola collegata da un ponte. Vicoli bianchi, chiese barocche, mura sul mare. Magica al tramonto.</div>
+        <div class="place-tip" data-i18n="gallipoli_tip"><b>Tip:</b> aperitivo al tramonto sulle mura della città vecchia, poi cena di pesce in uno dei ristoranti del porto.</div>
+        <div class="place-actions">
+          <a class="place-action" href="https://www.google.com/maps/search/Gallipoli+centro+storico" target="_blank" data-i18n="action_map">📍 Mappa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pro-tip">
+      <div class="pro-tip-label" data-i18n="protip_bike_label">Servizio incluso</div>
+      <div class="pro-tip-text" data-i18n="protip_bike_text">🚲 In casa hai disponibile il <b>noleggio bici</b> e una <b>navetta gratuita per l'aeroporto</b>: chiedi all'host. Lecce è perfetta in bici.</div>
+    </div>
+  </section>
+
+  <!-- ============ SERVIZI ============ -->
+  <section class="section" id="around">
+    <div class="section-eyebrow" data-i18n="around_eyebrow">Tutto a portata di mano</div>
+    <h2 class="section-title" data-i18n="around_title">Servizi <span class="light">utili</span>.</h2>
+
+    <div class="city-banner">
+      <img src="https://images.unsplash.com/photo-1568849676085-51415703900f?w=1200&q=80&auto=format" alt="Lecce strada">
+      <div class="city-banner-content">
+        <div class="city-banner-eyebrow" data-i18n="around_banner_eyebrow">Quartiere</div>
+        <div class="city-banner-title" data-i18n="around_banner_title">Tutto a 5 minuti<br>a piedi.</div>
+      </div>
+    </div>
+
+    <div class="cat-header"><h3 data-i18n="around_cat1">Ogni giorno</h3><div class="cat-line"></div></div>
+
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="supermarket_label">Supermercato più vicino</div>
+          <div class="info-value" data-i18n="supermarket_value">[NOME SUPERMERCATO]<small>[XXX m a piedi · Orari]</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="pharmacy_label">Farmacia</div>
+          <div class="info-value" data-i18n="pharmacy_value">[NOME FARMACIA]<small>[XXX m · Turno notturno disponibile]</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="atm_label">Bancomat</div>
+          <div class="info-value" data-i18n="atm_value">[BANCA + INDIRIZZO]<small>[XXX m a piedi]</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="breakfast_label">Bar per colazione</div>
+          <div class="info-value" data-i18n="breakfast_value">Pasticceria Natale<small>1,5 km · Pasticciotto + caffè 3€</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="host-todo">
+      <b>⚠ HOST – DA COMPLETARE</b>
+      Sostituisci i 3 valori in [PARENTESI] (supermercato, farmacia, bancomat) con i nomi e le distanze reali nelle vicinanze di Via Zimbalo.
+    </div>
+
+    <div class="cat-header"><h3 data-i18n="around_cat2">Trasporti</h3><div class="cat-line"></div></div>
+
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M9 19v2"/><path d="M15 19v2"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="station_label">Stazione FS Lecce</div>
+          <div class="info-value" data-i18n="station_value">2,3 km · 8 min in taxi<small>Frecce verso Bari (1h30), Roma (5h)</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3v-3.5C3 12 4 11 5.5 11h13C20 11 21 12 21 13.5V17h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="taxi_label">Radiotaxi Lecce</div>
+          <div class="info-value" data-i18n="taxi_value">+39 0832 247978<small>Servizio 24h · Centro storico in 10 min</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.2.6-.6.5-1.1z"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="airport_label">Aeroporto di Brindisi</div>
+          <div class="info-value" data-i18n="airport_value">42 km · 40 min in auto<small>Navetta gratuita su richiesta — chiedi all'host</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="bike_label">Noleggio biciclette</div>
+          <div class="info-value" data-i18n="bike_value">Disponibile in casa<small>Servizio gratuito · Chiedi all'host</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EMERGENZE ============ -->
+  <section class="section" id="emergency">
+    <div class="section-eyebrow" data-i18n="emerg_eyebrow">In caso di necessità</div>
+    <h2 class="section-title" data-i18n="emerg_title">Numeri <span class="light">utili</span>.</h2>
+
+    <div class="emergency-grid">
+      <a class="emergency" href="tel:112">
+        <div class="emergency-num">112</div>
+        <div class="emergency-label" data-i18n="emerg_112">Emergenza unica</div>
+      </a>
+      <a class="emergency" href="tel:118">
+        <div class="emergency-num">118</div>
+        <div class="emergency-label" data-i18n="emerg_118">Ambulanza</div>
+      </a>
+      <a class="emergency" href="tel:115">
+        <div class="emergency-num">115</div>
+        <div class="emergency-label" data-i18n="emerg_115">Vigili del fuoco</div>
+      </a>
+      <a class="emergency" href="tel:113">
+        <div class="emergency-num">113</div>
+        <div class="emergency-label" data-i18n="emerg_113">Polizia</div>
+      </a>
+    </div>
+
+    <div class="cat-header"><h3 data-i18n="emerg_cat_health">Salute</h3><div class="cat-line"></div></div>
+
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="er_label">Pronto Soccorso</div>
+          <div class="info-value" data-i18n="er_value">Ospedale Vito Fazzi<small>P.zza Filippo Muratore · 4 km · 8 min in auto</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="pharm24_label">Farmacia 24h</div>
+          <div class="info-value" data-i18n="pharm24_value">Farmacia di turno notturno<small>Consulta www.federfarma.it/lecce</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-header"><h3 data-i18n="emerg_cat_house">Arancio e Limone</h3><div class="cat-line"></div></div>
+
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="host_label">Il tuo host</div>
+          <div class="info-value" data-i18n="host_value">[NOME] · [TELEFONO]<small>WhatsApp diretto · Risponde rapidamente</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="power_label">Quadro elettrico</div>
+          <div class="info-value" data-i18n="power_value">In ingresso<small>Riarma l'interruttore. Se persiste, chiama l'host</small></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div>
+          <div class="info-label" data-i18n="keys_label">Chiavi smarrite</div>
+          <div class="info-value" data-i18n="keys_value">Contatta subito l'host<small>WhatsApp è il modo più veloce</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="host-todo">
+      <b>⚠ HOST – DA COMPLETARE</b>
+      Sostituisci [NOME] e [TELEFONO] con il tuo nome e numero WhatsApp. Aggiungi posizione contatori e valvola gas se diversa.
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-tagline">Your stay, simplified</div>
+    <div class="footer-credit" data-i18n="footer_credit">Guida realizzata per <b>Arancio e Limone</b><br>Lecce · Puglia · Italia</div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  // ====== I18N ======
+  const I18N = {
+    it: {
+      hero_tag: "Arancio e Limone · Lecce",
+      hero_title: "Benvenuto<br>nel Salento.",
+      hero_sub: "Garden &amp; Rooftop Oasis nel cuore di Lecce.",
+      photo_label: "La tua casa per il soggiorno",
+      welcome_text: "Siamo felici di averti qui. Abbiamo preparato questa guida per rendere il tuo soggiorno semplice e indimenticabile — dal Wi-Fi alla migliore pasticciotteria della città.",
+      welcome_host: "Il tuo host: <b>[NOME HOST]</b> · risponde rapidamente",
+      tab_essentials: "Essenziali", tab_house: "La Casa", tab_eat: "Mangiare",
+      tab_see: "Da Vedere", tab_around: "Servizi", tab_emergency: "Emergenze",
+      ess_eyebrow: "Inizia da qui",
+      ess_title: 'Le <span class="light">cose</span> essenziali',
+      wifi_network: "Rete Wi-Fi", wifi_password: "Password", copy: "Copia",
+      checkin_label: "Check-in / Check-out",
+      checkin_value: "15:00 — 22:00<small>Check-out 08:00 — 10:00</small>",
+      address_label: "Indirizzo",
+      address_value: "Via Antonio Zimbalo, 28<small>73100 Lecce (LE) · 1,4 km dal centro</small>",
+      parking_label_top: "Parcheggio",
+      parking_value_top: "Gratuito presso la struttura<small>Indipendente, segui le indicazioni dell'host</small>",
+      protip_label: "Pro tip",
+      protip_text: "Sei a 20 minuti a piedi dal cuore barocco di Lecce. Goditi la passeggiata serale: la pietra leccese si accende d'oro al tramonto.",
+      quick_house_title: "La casa", quick_house_sub: "Come funziona tutto",
+      quick_eat_title: "Mangiare", quick_eat_sub: "I nostri preferiti",
+      quick_see_title: "Da vedere", quick_see_sub: "A piedi da qui",
+      quick_emerg_title: "Emergenze", quick_emerg_sub: "Numeri utili",
+
+      house_eyebrow: "Come vivere la casa",
+      house_title: 'La <span class="light">casa</span> nel dettaglio',
+      house_intro: "Tutto quello che ti serve sapere per goderti l'appartamento. Tocca ogni voce per aprirla.",
+      acc1_title: "Aria condizionata",
+      acc1_body: "L'A/C è indipendente in ogni stanza. Punta il telecomando verso lo split e premi <b>ON/OFF</b>. Ti consigliamo di impostare la temperatura tra <b>22°C e 25°C</b> per il massimo comfort.<ul><li>💡 Spegnila quando esci — fa bene al pianeta</li><li>🌡️ Modalità \"Cool\" in estate, \"Heat\" in inverno</li></ul>",
+      acc2_title: "Cucina",
+      acc2_body: "La cucina è completamente attrezzata:<ul><li>Frigorifero, forno, piano cottura, microonde</li><li>Macchina del caffè e bollitore elettrico</li><li>Stoviglie, posate e bicchieri per 2 persone</li><li>Tavolo da pranzo interno + zona pranzo all'aperto</li></ul><b>☕ Caffè e zucchero</b> sono nella dispensa per la prima colazione — buon risveglio!",
+      acc3_title: "Lavatrice e biancheria",
+      acc3_body: "Lavatrice disponibile. Il detersivo è sopra l'elettrodomestico. Per soggiorni di più di 5 notti, asciugamani e lenzuola puliti su richiesta.<ul><li><b>Programma consigliato:</b> 30°C cotone, 1h</li><li><b>Stendere:</b> sul terrazzo (chiedi all'host dove)</li></ul>",
+      acc4_title: "Giardino &amp; Rooftop",
+      acc4_body: "Hai accesso a <b>giardino privato</b> e a un <b>rooftop</b> panoramico. Sono il cuore di questa casa — sfruttali al massimo:<ul><li>🌅 Colazione in giardino al mattino</li><li>🌙 Aperitivo sul rooftop al tramonto</li><li>🔇 Silenzio dopo le 22:30 per rispetto dei vicini</li></ul>",
+      acc5_title: "Raccolta differenziata",
+      acc5_body: "A Lecce la raccolta è porta-a-porta. I bidoni colorati sono in cucina/balcone:<ul><li><b>Grigio</b> — indifferenziato</li><li><b>Giallo</b> — plastica e lattine</li><li><b>Blu</b> — carta e cartone</li><li><b>Verde</b> — vetro</li><li><b>Marrone</b> — organico</li></ul>I sacchi vanno esposti la sera precedente la raccolta. Chiedi all'host il calendario.",
+      acc6_title: "Animali domestici",
+      acc6_body: "Il tuo amico a 4 zampe è benvenuto, gratis su richiesta. Nelle vicinanze trovi il <b>Parco di Belloluogo</b> per le passeggiate — circa 10 min a piedi.",
+      acc7_title: "Regole della casa",
+      acc7_body: "<ul><li>🚭 Vietato fumare all'interno</li><li>🎉 Niente feste o eventi</li><li>🌙 Silenzio dopo le 22:30</li><li>🔑 Riconsegna le chiavi come concordato con l'host</li></ul>",
+      acc8_title: "Prima di partire",
+      acc8_body: "Non serve fare le pulizie. Ti chiediamo solo di:<ul><li>Buttare i rifiuti negli appositi cassonetti</li><li>Spegnere AC, luci e elettrodomestici</li><li>Chiudere le finestre</li><li>Lasciare le chiavi come concordato</li></ul>Speriamo che tu abbia passato dei giorni indimenticabili. Una recensione su Booking ci aiuterebbe tantissimo ❤",
+
+      eat_eyebrow: "Salento · Cucina di terra e di mare",
+      eat_title: 'Dove <span class="light">mangiare</span> davvero bene.',
+      eat_banner_eyebrow: "Cucina salentina",
+      eat_banner_title: "Pasticciotto, ciceri e tria,<br>pucce, taieddhra.",
+      eat_intro: "Sei nel cuore del Salento. Ecco gli indirizzi che noi locali frequentiamo davvero — niente trappole per turisti.",
+      eat_cat1: "A 5 minuti da casa", eat_cat2: "Tradizione salentina (vale il viaggio)",
+      badge_local: "A 1 minuto", meta_rusticus: "🚶 100 m · €€",
+      salento_cuisine: "Cucina salentina", local_pick: "Consiglio dell'host",
+      rusticus_desc: "A 1 minuto da casa. Cucina salentina genuina, perfetta per la prima cena del soggiorno. Atmosfera familiare, prezzi onesti.",
+      rusticus_tip: "<b>Ordina:</b> ciceri e tria + un calice di Negroamaro. Prenota, soprattutto nel weekend.",
+      badge_aperitivo: "Aperitivo", meta_dadivino: "🚶 300 m · €€",
+      wine_bar: "Wine bar", apulian_wines: "Vini pugliesi",
+      dadivino_desc: "Wine bar curato a 4 minuti a piedi. Selezione di vini pugliesi naturali e taglieri di formaggi e salumi locali.",
+      dadivino_tip: "<b>Ordina:</b> tagliere misto Salento + Primitivo di Manduria. Atmosfera serale rilassata.",
+      badge_brunch: "Brunch", meta_rooster: "🚶 500 m · €€",
+      brunch_breakfast: "Brunch &amp; colazioni", specialty_coffee: "Caffè di specialità",
+      rooster_desc: "Brunch e colazioni in stile internazionale, ottimo caffè di specialità. Ideale per ricaricarsi prima di esplorare Lecce.",
+      rooster_tip: "<b>Ordina:</b> avocado toast + flat white. Perfetto al mattino, anche per chi è in smartworking.",
+      badge_iconic: "Iconico", meta_natale: "🚶 1,5 km · €",
+      historic_pastry: "Pasticceria storica", since_1956: "Dal 1956",
+      natale_desc: "Il pasticciotto leccese DOC. Una tappa obbligata: pasta frolla calda, crema pasticcera, profumo di mandorle. Fatto a regola d'arte da generazioni.",
+      natale_tip: "<b>Ordina:</b> pasticciotto classico caldo + caffè in ghiaccio con latte di mandorla. Il rito leccese del mattino.",
+      badge_historic: "Storica", meta_2corti: "🚶 1,7 km · €€€",
+      salento_tradition: "Tradizione salentina", historic_center: "Centro storico",
+      "2corti_desc": "Tradizione salentina pura nel cuore del centro storico. Ricette antiche servite come una volta: ciceri e tria, sagne 'ncannulate, taieddhra di riso patate e cozze.",
+      "2corti_tip": "<b>Ordina:</b> taieddhra + sagne 'ncannulate al sugo. Prenota sempre, sabato e domenica imperdibile.",
+      badge_cocktail: "Cocktail", meta_qb: "🚶 1,7 km · €€",
+      cocktail_bar: "Cocktail bar", after_dinner: "Dopocena",
+      qb_desc: "Uno dei migliori cocktail bar del Sud Italia. Drink list creativa, mixology di livello, ambiente curato. Per dopocena in centro storico.",
+      qb_tip: "<b>Ordina:</b> chiedi al bartender un signature drink — sanno il fatto loro. Aperti tardi.",
+      action_map: "📍 Mappa", action_book: "📞 Prenota", action_site: "🔗 Sito",
+      protip_wine_label: "I vini del Salento",
+      protip_wine_text: "Da provare: <b>Negroamaro</b> e <b>Primitivo di Manduria</b>, i due grandi rossi di Puglia. Tra i bianchi cerca il <b>Verdeca</b>. Tra i rosati il <b>Five Roses</b>.",
+
+      see_eyebrow: "Lecce barocca · Salento",
+      see_title: 'Cosa <span class="light">vedere</span> a Lecce.',
+      see_banner_eyebrow: "La Firenze del Sud",
+      see_banner_title: "Lecce a piedi.<br>Tutto in 1 giorno.",
+      see_intro: "L'appartamento è a 1,4 km dal centro storico. Tutto il meglio di Lecce si gira a piedi — la pietra leccese al tramonto è un'esperienza imperdibile.",
+      see_cat1: "Imperdibili in centro", see_cat2: "Le spiagge migliori del Salento",
+      badge_must: "Imperdibile", meta_duomo: "🚶 1,7 km",
+      duomo_name: "Piazza del Duomo", baroque: "Barocco",
+      duomo_desc: "La piazza chiusa più scenografica d'Italia. Cattedrale, Campanile, Palazzo Vescovile e Seminario in pietra leccese. Magica al tramonto e di sera illuminata.",
+      duomo_tip: "<b>Tip:</b> arrivaci poco prima del tramonto. La luce dorata sulla pietra è un momento da ricordare.",
+      meta_santacroce: "🚶 1,8 km",
+      santacroce_name: "Basilica di Santa Croce",
+      leccese_baroque: "Barocco leccese", century_16_17: "XVI-XVII sec.",
+      santacroce_desc: "Capolavoro assoluto del Barocco leccese. La facciata è uno dei monumenti più fotografati del Sud Italia: due secoli di scalpellini, una sinfonia di pietra.",
+      santacroce_tip: "<b>Tip:</b> osserva la facciata in dettaglio — animali, mostri, simboli esoterici nascosti tra le decorazioni.",
+      meta_anfiteatro: "🚶 1,9 km",
+      anfiteatro_name: "Anfiteatro Romano &amp; Piazza Sant'Oronzo",
+      roman_era: "Età romana", century_2: "II sec. d.C.",
+      anfiteatro_desc: "L'Anfiteatro romano (II sec. d.C.) emerso parzialmente nel cuore del centro storico, accanto alla colonna di Sant'Oronzo. Foto perfetta del passato che incontra il presente.",
+      anfiteatro_tip: "<b>Tip:</b> la sera ci sono spesso eventi culturali e concerti dentro l'arena. Controlla il calendario comunale.",
+      badge_hidden: "Da scoprire", meta_castello: "🚶 2,1 km",
+      castello_name: "Castello di Carlo V",
+      century_16: "XVI sec.", exhibitions: "Mostre",
+      castello_desc: "La fortezza cinquecentesca voluta da Carlo V protegge la città. Ospita mostre temporanee e il MUST (Museo Storico).",
+      castello_tip: "<b>Tip:</b> in estate il cortile diventa una location magica per concerti serali.",
+      badge_beach: "Spiaggia", meta_orso: "🚗 30 km · 35 min",
+      orso_name: "Torre dell'Orso",
+      adriatic: "Costa adriatica", white_sand: "Sabbia bianca",
+      orso_desc: "Sabbia bianca finissima, mare cristallino, gli scogli delle \"Due Sorelle\". La spiaggia simbolo del Salento adriatico.",
+      orso_tip: "<b>Tip:</b> arriva entro le 9 in alta stagione per parcheggiare. Lido o spiaggia libera, decidi tu.",
+      meta_otranto: "🚗 45 km · 50 min",
+      otranto_name: "Otranto &amp; Baia dei Turchi",
+      seaside_town: "Borgo di mare", bay: "Baia naturale",
+      otranto_desc: "Borgo bianco fortificato sulla costa adriatica + una delle baie più belle d'Italia, raggiungibile dalla pineta. Acqua trasparente, fondale di sabbia e roccia.",
+      otranto_tip: "<b>Tip:</b> visita prima il centro di Otranto al mattino (cattedrale, mosaico medievale, castello), poi pomeriggio in spiaggia.",
+      badge_top: "Top", meta_prosciutto: "🚗 60 km · 1h",
+      prosciutto_name: "Punta Prosciutto",
+      ionian: "Costa ionica", caribbean_sea: "Mare caraibico",
+      prosciutto_desc: "I \"Caraibi del Salento\". Acqua bassa, sabbia bianchissima, mare turchese. La spiaggia ionica più amata.",
+      prosciutto_tip: "<b>Tip:</b> mattina presto o tardo pomeriggio in alta stagione. La luce calda del tramonto è da cartolina.",
+      badge_charm: "Borgo", meta_gallipoli: "🚗 40 km · 45 min",
+      gallipoli_name: "Gallipoli centro storico",
+      fortified_island: "Isola fortificata", sunset: "Tramonti",
+      gallipoli_desc: "L'isola fortificata, città vecchia su un'isola collegata da un ponte. Vicoli bianchi, chiese barocche, mura sul mare. Magica al tramonto.",
+      gallipoli_tip: "<b>Tip:</b> aperitivo al tramonto sulle mura della città vecchia, poi cena di pesce in uno dei ristoranti del porto.",
+      protip_bike_label: "Servizio incluso",
+      protip_bike_text: "🚲 In casa hai disponibile il <b>noleggio bici</b> e una <b>navetta gratuita per l'aeroporto</b>: chiedi all'host. Lecce è perfetta in bici.",
+
+      around_eyebrow: "Tutto a portata di mano",
+      around_title: 'Servizi <span class="light">utili</span>.',
+      around_banner_eyebrow: "Quartiere",
+      around_banner_title: "Tutto a 5 minuti<br>a piedi.",
+      around_cat1: "Ogni giorno", around_cat2: "Trasporti",
+      supermarket_label: "Supermercato più vicino",
+      supermarket_value: "[NOME SUPERMERCATO]<small>[XXX m a piedi · Orari]</small>",
+      pharmacy_label: "Farmacia",
+      pharmacy_value: "[NOME FARMACIA]<small>[XXX m · Turno notturno disponibile]</small>",
+      atm_label: "Bancomat",
+      atm_value: "[BANCA + INDIRIZZO]<small>[XXX m a piedi]</small>",
+      breakfast_label: "Bar per colazione",
+      breakfast_value: "Pasticceria Natale<small>1,5 km · Pasticciotto + caffè 3€</small>",
+      station_label: "Stazione FS Lecce",
+      station_value: "2,3 km · 8 min in taxi<small>Frecce verso Bari (1h30), Roma (5h)</small>",
+      taxi_label: "Radiotaxi Lecce",
+      taxi_value: "+39 0832 247978<small>Servizio 24h · Centro storico in 10 min</small>",
+      airport_label: "Aeroporto di Brindisi",
+      airport_value: "42 km · 40 min in auto<small>Navetta gratuita su richiesta — chiedi all'host</small>",
+      bike_label: "Noleggio biciclette",
+      bike_value: "Disponibile in casa<small>Servizio gratuito · Chiedi all'host</small>",
+
+      emerg_eyebrow: "In caso di necessità",
+      emerg_title: 'Numeri <span class="light">utili</span>.',
+      emerg_112: "Emergenza unica", emerg_118: "Ambulanza",
+      emerg_115: "Vigili del fuoco", emerg_113: "Polizia",
+      emerg_cat_health: "Salute", emerg_cat_house: "Arancio e Limone",
+      er_label: "Pronto Soccorso",
+      er_value: "Ospedale Vito Fazzi<small>P.zza Filippo Muratore · 4 km · 8 min in auto</small>",
+      pharm24_label: "Farmacia 24h",
+      pharm24_value: "Farmacia di turno notturno<small>Consulta www.federfarma.it/lecce</small>",
+      host_label: "Il tuo host",
+      host_value: "[NOME] · [TELEFONO]<small>WhatsApp diretto · Risponde rapidamente</small>",
+      power_label: "Quadro elettrico",
+      power_value: "In ingresso<small>Riarma l'interruttore. Se persiste, chiama l'host</small>",
+      keys_label: "Chiavi smarrite",
+      keys_value: "Contatta subito l'host<small>WhatsApp è il modo più veloce</small>",
+
+      footer_credit: "Guida realizzata per <b>Arancio e Limone</b><br>Lecce · Puglia · Italia",
+      toast_copied: "copiato"
+    },
+
+    en: {
+      hero_tag: "Arancio e Limone · Lecce",
+      hero_title: "Welcome<br>to Salento.",
+      hero_sub: "Garden &amp; Rooftop Oasis in the heart of Lecce.",
+      photo_label: "Your home for the stay",
+      welcome_text: "We're glad to have you here. We prepared this guide to make your stay simple and unforgettable — from the Wi-Fi to the best pasticciotto in town.",
+      welcome_host: "Your host: <b>[HOST NAME]</b> · replies quickly",
+      tab_essentials: "Essentials", tab_house: "The House", tab_eat: "Eat",
+      tab_see: "To See", tab_around: "Services", tab_emergency: "Emergency",
+      ess_eyebrow: "Start here",
+      ess_title: 'The <span class="light">essentials</span>',
+      wifi_network: "Wi-Fi network", wifi_password: "Password", copy: "Copy",
+      checkin_label: "Check-in / Check-out",
+      checkin_value: "3:00 PM — 10:00 PM<small>Check-out 8:00 — 10:00 AM</small>",
+      address_label: "Address",
+      address_value: "Via Antonio Zimbalo, 28<small>73100 Lecce (LE) · 1.4 km from city centre</small>",
+      parking_label_top: "Parking",
+      parking_value_top: "Free at the property<small>Independent, follow the host's instructions</small>",
+      protip_label: "Pro tip",
+      protip_text: "You're 20 minutes on foot from baroque Lecce. Enjoy the evening walk: the Lecce stone glows golden at sunset.",
+      quick_house_title: "The house", quick_house_sub: "How everything works",
+      quick_eat_title: "Eat", quick_eat_sub: "Our favourites",
+      quick_see_title: "To see", quick_see_sub: "Walking from here",
+      quick_emerg_title: "Emergency", quick_emerg_sub: "Useful numbers",
+
+      house_eyebrow: "Living the house",
+      house_title: 'The <span class="light">house</span>, in detail',
+      house_intro: "Everything you need to enjoy the apartment. Tap each item to expand.",
+      acc1_title: "Air conditioning",
+      acc1_body: "A/C is independent in each room. Point the remote at the unit and press <b>ON/OFF</b>. We recommend setting it between <b>22°C and 25°C</b> for the best comfort.<ul><li>💡 Switch it off when you leave — kind to the planet</li><li>🌡️ \"Cool\" mode in summer, \"Heat\" in winter</li></ul>",
+      acc2_title: "Kitchen",
+      acc2_body: "The kitchen is fully equipped:<ul><li>Fridge, oven, hob, microwave</li><li>Coffee machine and electric kettle</li><li>Dishes, cutlery and glasses for 2</li><li>Indoor dining table + outdoor dining area</li></ul><b>☕ Coffee and sugar</b> are in the pantry for your first breakfast — enjoy!",
+      acc3_title: "Laundry &amp; linens",
+      acc3_body: "Washing machine available. Detergent is on top of the unit. For stays longer than 5 nights, fresh towels and sheets are available on request.<ul><li><b>Suggested cycle:</b> 30°C cotton, 1h</li><li><b>Drying:</b> on the terrace (ask the host where)</li></ul>",
+      acc4_title: "Garden &amp; Rooftop",
+      acc4_body: "You have access to a <b>private garden</b> and a panoramic <b>rooftop</b>. They're the heart of this house — make the most of them:<ul><li>🌅 Breakfast in the garden in the morning</li><li>🌙 Aperitivo on the rooftop at sunset</li><li>🔇 Quiet hours after 10:30 PM out of respect for neighbours</li></ul>",
+      acc5_title: "Recycling",
+      acc5_body: "Lecce uses door-to-door waste collection. The colour-coded bins are in the kitchen/balcony:<ul><li><b>Grey</b> — general waste</li><li><b>Yellow</b> — plastic and cans</li><li><b>Blue</b> — paper and cardboard</li><li><b>Green</b> — glass</li><li><b>Brown</b> — organic</li></ul>Bags are taken out the evening before collection. Ask the host for the calendar.",
+      acc6_title: "Pets",
+      acc6_body: "Your 4-legged friend is welcome, free on request. Nearby you'll find <b>Parco di Belloluogo</b> for walks — about 10 min on foot.",
+      acc7_title: "House rules",
+      acc7_body: "<ul><li>🚭 No smoking indoors</li><li>🎉 No parties or events</li><li>🌙 Quiet hours after 10:30 PM</li><li>🔑 Return the keys as agreed with the host</li></ul>",
+      acc8_title: "Before you leave",
+      acc8_body: "No need to clean. We just kindly ask you to:<ul><li>Empty bins into the appropriate containers</li><li>Switch off A/C, lights and appliances</li><li>Close the windows</li><li>Leave the keys as agreed</li></ul>We hope you had unforgettable days. A review on Booking would help us a lot ❤",
+
+      eat_eyebrow: "Salento · Land &amp; sea cuisine",
+      eat_title: 'Where to <span class="light">eat</span> really well.',
+      eat_banner_eyebrow: "Salento cuisine",
+      eat_banner_title: "Pasticciotto, ciceri e tria,<br>pucce, taieddhra.",
+      eat_intro: "You're in the heart of Salento. These are the addresses we locals actually go to — no tourist traps.",
+      eat_cat1: "5 minutes from the house", eat_cat2: "Salento tradition (worth the walk)",
+      badge_local: "1 minute away", meta_rusticus: "🚶 100 m · €€",
+      salento_cuisine: "Salento cuisine", local_pick: "Host's pick",
+      rusticus_desc: "1 minute from the house. Honest Salento cuisine, perfect for your first night. Family atmosphere, fair prices.",
+      rusticus_tip: "<b>Order:</b> ciceri e tria + a glass of Negroamaro. Book ahead, especially on weekends.",
+      badge_aperitivo: "Aperitivo", meta_dadivino: "🚶 300 m · €€",
+      wine_bar: "Wine bar", apulian_wines: "Apulian wines",
+      dadivino_desc: "Curated wine bar 4 minutes on foot. Selection of natural Apulian wines and boards of local cheese and cured meats.",
+      dadivino_tip: "<b>Order:</b> mixed Salento board + Primitivo di Manduria. Relaxed evening atmosphere.",
+      badge_brunch: "Brunch", meta_rooster: "🚶 500 m · €€",
+      brunch_breakfast: "Brunch &amp; breakfast", specialty_coffee: "Specialty coffee",
+      rooster_desc: "International-style brunch and breakfast, great specialty coffee. Ideal to recharge before exploring Lecce.",
+      rooster_tip: "<b>Order:</b> avocado toast + flat white. Perfect in the morning, also for remote workers.",
+      badge_iconic: "Iconic", meta_natale: "🚶 1.5 km · €",
+      historic_pastry: "Historic pastry", since_1956: "Since 1956",
+      natale_desc: "The legendary Lecce pasticciotto. A must-visit: warm shortcrust, custard, almond aroma. Perfected over generations.",
+      natale_tip: "<b>Order:</b> classic warm pasticciotto + iced coffee with almond milk. The Lecce morning ritual.",
+      badge_historic: "Historic", meta_2corti: "🚶 1.7 km · €€€",
+      salento_tradition: "Salento tradition", historic_center: "Old town",
+      "2corti_desc": "Pure Salento tradition in the heart of the old town. Ancient recipes served as in old times: ciceri e tria, sagne 'ncannulate, taieddhra of rice, potatoes and mussels.",
+      "2corti_tip": "<b>Order:</b> taieddhra + sagne 'ncannulate with sauce. Always book, weekends unmissable.",
+      badge_cocktail: "Cocktail", meta_qb: "🚶 1.7 km · €€",
+      cocktail_bar: "Cocktail bar", after_dinner: "After-dinner",
+      qb_desc: "One of the best cocktail bars in Southern Italy. Creative drink list, top mixology, refined ambience. For after-dinner in the old town.",
+      qb_tip: "<b>Order:</b> ask the bartender for a signature drink — they really know their craft. Open late.",
+      action_map: "📍 Map", action_book: "📞 Book", action_site: "🔗 Site",
+      protip_wine_label: "The wines of Salento",
+      protip_wine_text: "Must try: <b>Negroamaro</b> and <b>Primitivo di Manduria</b>, the two great reds of Apulia. For whites, look for <b>Verdeca</b>. For rosés, <b>Five Roses</b>.",
+
+      see_eyebrow: "Baroque Lecce · Salento",
+      see_title: 'What to <span class="light">see</span> in Lecce.',
+      see_banner_eyebrow: "The Florence of the South",
+      see_banner_title: "Lecce on foot.<br>All in 1 day.",
+      see_intro: "The apartment is 1.4 km from the old town. Everything best in Lecce is walkable — Lecce stone at sunset is unforgettable.",
+      see_cat1: "Must-see in the centre", see_cat2: "The best beaches in Salento",
+      badge_must: "Must-see", meta_duomo: "🚶 1.7 km",
+      duomo_name: "Piazza del Duomo", baroque: "Baroque",
+      duomo_desc: "The most scenic enclosed square in Italy. Cathedral, Bell Tower, Bishop's Palace and Seminary all in Lecce stone. Magical at sunset and at night when lit up.",
+      duomo_tip: "<b>Tip:</b> arrive shortly before sunset. The golden light on the stone is a moment to remember.",
+      meta_santacroce: "🚶 1.8 km",
+      santacroce_name: "Basilica di Santa Croce",
+      leccese_baroque: "Lecce Baroque", century_16_17: "16th-17th cent.",
+      santacroce_desc: "An absolute masterpiece of Lecce Baroque. The façade is one of the most photographed monuments in Southern Italy: two centuries of stonemasons, a symphony of stone.",
+      santacroce_tip: "<b>Tip:</b> look at the façade in detail — animals, monsters, esoteric symbols hidden among the decorations.",
+      meta_anfiteatro: "🚶 1.9 km",
+      anfiteatro_name: "Roman Amphitheatre &amp; Piazza Sant'Oronzo",
+      roman_era: "Roman era", century_2: "2nd cent. AD",
+      anfiteatro_desc: "The Roman Amphitheatre (2nd cent. AD) partially unearthed in the city centre, next to the column of Sant'Oronzo. A perfect photo of past meeting present.",
+      anfiteatro_tip: "<b>Tip:</b> in the evening there are often cultural events and concerts inside the arena. Check the city calendar.",
+      badge_hidden: "Hidden gem", meta_castello: "🚶 2.1 km",
+      castello_name: "Charles V Castle",
+      century_16: "16th cent.", exhibitions: "Exhibitions",
+      castello_desc: "The 16th-century fortress commissioned by Charles V protects the city. Hosts temporary exhibitions and the MUST (Historical Museum).",
+      castello_tip: "<b>Tip:</b> in summer the courtyard becomes a magical location for evening concerts.",
+      badge_beach: "Beach", meta_orso: "🚗 30 km · 35 min",
+      orso_name: "Torre dell'Orso",
+      adriatic: "Adriatic coast", white_sand: "White sand",
+      orso_desc: "Fine white sand, crystal-clear sea, the \"Two Sisters\" rocks. The symbol beach of Adriatic Salento.",
+      orso_tip: "<b>Tip:</b> arrive by 9 in high season for parking. Lido or free beach, you decide.",
+      meta_otranto: "🚗 45 km · 50 min",
+      otranto_name: "Otranto &amp; Baia dei Turchi",
+      seaside_town: "Seaside town", bay: "Natural bay",
+      otranto_desc: "Whitewashed fortified town on the Adriatic + one of Italy's most beautiful bays, reached through a pine forest. Transparent water, sand and rock seabed.",
+      otranto_tip: "<b>Tip:</b> visit Otranto centre in the morning (cathedral, medieval mosaic, castle), then beach in the afternoon.",
+      badge_top: "Top", meta_prosciutto: "🚗 60 km · 1h",
+      prosciutto_name: "Punta Prosciutto",
+      ionian: "Ionian coast", caribbean_sea: "Caribbean-like sea",
+      prosciutto_desc: "Salento's \"Caribbean\". Shallow water, super-fine white sand, turquoise sea. The most beloved Ionian beach.",
+      prosciutto_tip: "<b>Tip:</b> early morning or late afternoon in high season. The warm sunset light is postcard-worthy.",
+      badge_charm: "Town", meta_gallipoli: "🚗 40 km · 45 min",
+      gallipoli_name: "Gallipoli old town",
+      fortified_island: "Fortified island", sunset: "Sunsets",
+      gallipoli_desc: "The fortified island, old town on an island connected by a bridge. White alleys, baroque churches, walls on the sea. Magical at sunset.",
+      gallipoli_tip: "<b>Tip:</b> aperitivo at sunset on the old town walls, then seafood dinner in one of the harbour restaurants.",
+      protip_bike_label: "Included service",
+      protip_bike_text: "🚲 The house offers <b>bike rental</b> and a <b>free airport shuttle</b>: ask the host. Lecce is perfect by bike.",
+
+      around_eyebrow: "Everything close by",
+      around_title: 'Useful <span class="light">services</span>.',
+      around_banner_eyebrow: "Neighbourhood",
+      around_banner_title: "Everything 5 minutes<br>away on foot.",
+      around_cat1: "Every day", around_cat2: "Transport",
+      supermarket_label: "Nearest supermarket",
+      supermarket_value: "[SUPERMARKET NAME]<small>[XXX m walk · Hours]</small>",
+      pharmacy_label: "Pharmacy",
+      pharmacy_value: "[PHARMACY NAME]<small>[XXX m · Night service available]</small>",
+      atm_label: "ATM",
+      atm_value: "[BANK + ADDRESS]<small>[XXX m walk]</small>",
+      breakfast_label: "Breakfast bar",
+      breakfast_value: "Pasticceria Natale<small>1.5 km · Pasticciotto + coffee €3</small>",
+      station_label: "Lecce train station",
+      station_value: "2.3 km · 8 min by taxi<small>Frecce trains to Bari (1h30), Rome (5h)</small>",
+      taxi_label: "Lecce Taxi",
+      taxi_value: "+39 0832 247978<small>24h service · Old town in 10 min</small>",
+      airport_label: "Brindisi Airport",
+      airport_value: "42 km · 40 min by car<small>Free shuttle on request — ask the host</small>",
+      bike_label: "Bike rental",
+      bike_value: "Available at the house<small>Free service · Ask the host</small>",
+
+      emerg_eyebrow: "If you need help",
+      emerg_title: 'Useful <span class="light">numbers</span>.',
+      emerg_112: "Single emergency", emerg_118: "Ambulance",
+      emerg_115: "Fire brigade", emerg_113: "Police",
+      emerg_cat_health: "Health", emerg_cat_house: "Arancio e Limone",
+      er_label: "ER / A&amp;E",
+      er_value: "Ospedale Vito Fazzi<small>P.zza Filippo Muratore · 4 km · 8 min by car</small>",
+      pharm24_label: "24h pharmacy",
+      pharm24_value: "Night-shift pharmacy<small>See www.federfarma.it/lecce</small>",
+      host_label: "Your host",
+      host_value: "[NAME] · [PHONE]<small>Direct WhatsApp · Replies quickly</small>",
+      power_label: "Electrical panel",
+      power_value: "At the entrance<small>Reset the breaker. If it persists, call the host</small>",
+      keys_label: "Lost keys",
+      keys_value: "Contact the host immediately<small>WhatsApp is the fastest way</small>",
+
+      footer_credit: "Guide made for <b>Arancio e Limone</b><br>Lecce · Apulia · Italy",
+      toast_copied: "copied"
+    },
+
+    de: {
+      hero_tag: "Arancio e Limone · Lecce",
+      hero_title: "Willkommen<br>im Salento.",
+      hero_sub: "Garden &amp; Rooftop Oasis im Herzen von Lecce.",
+      photo_label: "Ihr Zuhause für den Aufenthalt",
+      welcome_text: "Schön, dass Sie hier sind. Wir haben diesen Guide vorbereitet, um Ihren Aufenthalt einfach und unvergesslich zu machen — vom WLAN bis zum besten Pasticciotto der Stadt.",
+      welcome_host: "Ihr Gastgeber: <b>[NAME]</b> · antwortet schnell",
+      tab_essentials: "Wichtiges", tab_house: "Das Haus", tab_eat: "Essen",
+      tab_see: "Sehen", tab_around: "Service", tab_emergency: "Notfall",
+      ess_eyebrow: "Hier starten",
+      ess_title: 'Das <span class="light">Wichtigste</span>',
+      wifi_network: "WLAN-Netz", wifi_password: "Passwort", copy: "Kopieren",
+      checkin_label: "Check-in / Check-out",
+      checkin_value: "15:00 — 22:00<small>Check-out 08:00 — 10:00</small>",
+      address_label: "Adresse",
+      address_value: "Via Antonio Zimbalo, 28<small>73100 Lecce (LE) · 1,4 km vom Zentrum</small>",
+      parking_label_top: "Parkplatz",
+      parking_value_top: "Kostenlos an der Unterkunft<small>Selbstständig, Hinweise des Gastgebers folgen</small>",
+      protip_label: "Pro Tipp",
+      protip_text: "Sie sind 20 Gehminuten vom barocken Lecce entfernt. Genießen Sie den Abendspaziergang: der Lecce-Stein leuchtet golden bei Sonnenuntergang.",
+      quick_house_title: "Das Haus", quick_house_sub: "Wie alles funktioniert",
+      quick_eat_title: "Essen", quick_eat_sub: "Unsere Favoriten",
+      quick_see_title: "Sehen", quick_see_sub: "Zu Fuß von hier",
+      quick_emerg_title: "Notfall", quick_emerg_sub: "Wichtige Nummern",
+
+      house_eyebrow: "Das Haus erleben",
+      house_title: 'Das <span class="light">Haus</span> im Detail',
+      house_intro: "Alles, was Sie wissen müssen, um die Wohnung zu genießen. Auf jeden Punkt tippen, um zu öffnen.",
+      acc1_title: "Klimaanlage",
+      acc1_body: "Die Klimaanlage ist in jedem Raum unabhängig. Fernbedienung auf das Gerät richten und <b>ON/OFF</b> drücken. Wir empfehlen <b>22°C bis 25°C</b> für maximalen Komfort.<ul><li>💡 Beim Verlassen ausschalten — gut für die Umwelt</li><li>🌡️ \"Cool\" im Sommer, \"Heat\" im Winter</li></ul>",
+      acc2_title: "Küche",
+      acc2_body: "Die Küche ist voll ausgestattet:<ul><li>Kühlschrank, Ofen, Kochfeld, Mikrowelle</li><li>Kaffeemaschine und Wasserkocher</li><li>Geschirr, Besteck und Gläser für 2 Personen</li><li>Esstisch innen + Essbereich draußen</li></ul><b>☕ Kaffee und Zucker</b> sind in der Speisekammer für Ihr erstes Frühstück — guten Morgen!",
+      acc3_title: "Waschmaschine &amp; Wäsche",
+      acc3_body: "Waschmaschine vorhanden. Waschmittel ist auf dem Gerät. Bei Aufenthalten über 5 Nächten frische Handtücher und Bettwäsche auf Anfrage.<ul><li><b>Empfohlenes Programm:</b> 30°C Baumwolle, 1h</li><li><b>Trocknen:</b> auf der Terrasse (fragen Sie den Gastgeber)</li></ul>",
+      acc4_title: "Garten &amp; Dachterrasse",
+      acc4_body: "Sie haben Zugang zu einem <b>privaten Garten</b> und einer panoramischen <b>Dachterrasse</b>. Das Herzstück dieses Hauses — nutzen Sie es:<ul><li>🌅 Frühstück im Garten am Morgen</li><li>🌙 Aperitif auf der Dachterrasse bei Sonnenuntergang</li><li>🔇 Ruhezeiten nach 22:30 aus Respekt vor den Nachbarn</li></ul>",
+      acc5_title: "Mülltrennung",
+      acc5_body: "In Lecce gibt es Müllabholung. Die farbigen Tonnen befinden sich in der Küche/auf dem Balkon:<ul><li><b>Grau</b> — Restmüll</li><li><b>Gelb</b> — Plastik und Dosen</li><li><b>Blau</b> — Papier und Karton</li><li><b>Grün</b> — Glas</li><li><b>Braun</b> — Bio</li></ul>Säcke werden am Vorabend der Abholung rausgestellt. Fragen Sie den Gastgeber nach dem Kalender.",
+      acc6_title: "Haustiere",
+      acc6_body: "Ihr 4-beiniger Freund ist willkommen, kostenlos auf Anfrage. In der Nähe finden Sie den <b>Parco di Belloluogo</b> für Spaziergänge — etwa 10 Min. zu Fuß.",
+      acc7_title: "Hausregeln",
+      acc7_body: "<ul><li>🚭 Rauchen verboten</li><li>🎉 Keine Partys oder Veranstaltungen</li><li>🌙 Ruhezeit nach 22:30</li><li>🔑 Schlüssel wie mit dem Gastgeber vereinbart zurückgeben</li></ul>",
+      acc8_title: "Vor der Abreise",
+      acc8_body: "Keine Reinigung nötig. Wir bitten Sie nur:<ul><li>Müll in die entsprechenden Behälter werfen</li><li>Klimaanlage, Lichter und Geräte ausschalten</li><li>Fenster schließen</li><li>Schlüssel wie vereinbart hinterlassen</li></ul>Wir hoffen, Sie hatten unvergessliche Tage. Eine Bewertung auf Booking würde uns sehr helfen ❤",
+
+      eat_eyebrow: "Salento · Land &amp; Meer",
+      eat_title: 'Wo man wirklich gut <span class="light">isst</span>.',
+      eat_banner_eyebrow: "Salento-Küche",
+      eat_banner_title: "Pasticciotto, ciceri e tria,<br>pucce, taieddhra.",
+      eat_intro: "Sie sind im Herzen des Salento. Hier sind die Adressen, zu denen wir Einheimische wirklich gehen — keine Touristenfallen.",
+      eat_cat1: "5 Minuten vom Haus", eat_cat2: "Salento-Tradition (lohnt sich)",
+      badge_local: "1 Minute weg", meta_rusticus: "🚶 100 m · €€",
+      salento_cuisine: "Salento-Küche", local_pick: "Tipp des Gastgebers",
+      rusticus_desc: "1 Minute vom Haus. Ehrliche Salento-Küche, perfekt für den ersten Abend. Familiäre Atmosphäre, faire Preise.",
+      rusticus_tip: "<b>Bestellen:</b> ciceri e tria + ein Glas Negroamaro. Reservieren, vor allem am Wochenende.",
+      badge_aperitivo: "Aperitif", meta_dadivino: "🚶 300 m · €€",
+      wine_bar: "Weinbar", apulian_wines: "Apulische Weine",
+      dadivino_desc: "Kuratierte Weinbar 4 Minuten zu Fuß. Auswahl an apulischen Naturweinen und Käse-/Wurstplatten.",
+      dadivino_tip: "<b>Bestellen:</b> gemischte Salento-Platte + Primitivo di Manduria. Entspannte Abendatmosphäre.",
+      badge_brunch: "Brunch", meta_rooster: "🚶 500 m · €€",
+      brunch_breakfast: "Brunch &amp; Frühstück", specialty_coffee: "Specialty Coffee",
+      rooster_desc: "Brunch und Frühstück im internationalen Stil, hervorragender Specialty Coffee. Ideal vor dem Erkunden Lecces.",
+      rooster_tip: "<b>Bestellen:</b> avocado toast + flat white. Perfekt am Morgen, auch zum Arbeiten.",
+      badge_iconic: "Ikone", meta_natale: "🚶 1,5 km · €",
+      historic_pastry: "Historische Konditorei", since_1956: "Seit 1956",
+      natale_desc: "Das legendäre Lecce-Pasticciotto. Pflichtbesuch: warmer Mürbeteig, Konditorcreme, Mandelduft. Über Generationen perfektioniert.",
+      natale_tip: "<b>Bestellen:</b> klassisches warmes Pasticciotto + Eiskaffee mit Mandelmilch. Das Lecce-Morgenritual.",
+      badge_historic: "Historisch", meta_2corti: "🚶 1,7 km · €€€",
+      salento_tradition: "Salento-Tradition", historic_center: "Altstadt",
+      "2corti_desc": "Reine Salento-Tradition im Herzen der Altstadt. Alte Rezepte wie früher serviert: ciceri e tria, sagne 'ncannulate, taieddhra mit Reis, Kartoffeln und Muscheln.",
+      "2corti_tip": "<b>Bestellen:</b> taieddhra + sagne 'ncannulate mit Sauce. Immer reservieren, am Wochenende ein Muss.",
+      badge_cocktail: "Cocktail", meta_qb: "🚶 1,7 km · €€",
+      cocktail_bar: "Cocktailbar", after_dinner: "Nach dem Essen",
+      qb_desc: "Eine der besten Cocktailbars Süditaliens. Kreative Drinkkarte, hochwertige Mixology, gepflegtes Ambiente. Für nach dem Abendessen in der Altstadt.",
+      qb_tip: "<b>Bestellen:</b> bitten Sie den Bartender um einen Signature Drink — sie verstehen ihr Handwerk. Lange geöffnet.",
+      action_map: "📍 Karte", action_book: "📞 Reservieren", action_site: "🔗 Site",
+      protip_wine_label: "Die Weine des Salento",
+      protip_wine_text: "Probieren Sie: <b>Negroamaro</b> und <b>Primitivo di Manduria</b>, die zwei großen Rotweine Apuliens. Bei Weißweinen <b>Verdeca</b>. Bei Rosé <b>Five Roses</b>.",
+
+      see_eyebrow: "Barockes Lecce · Salento",
+      see_title: 'Was man in Lecce <span class="light">sehen</span> sollte.',
+      see_banner_eyebrow: "Das Florenz des Südens",
+      see_banner_title: "Lecce zu Fuß.<br>Alles in 1 Tag.",
+      see_intro: "Die Wohnung liegt 1,4 km von der Altstadt entfernt. Alles Beste in Lecce ist zu Fuß erreichbar — Lecce-Stein bei Sonnenuntergang ist unvergesslich.",
+      see_cat1: "Muss man sehen", see_cat2: "Die schönsten Strände im Salento",
+      badge_must: "Pflicht", meta_duomo: "🚶 1,7 km",
+      duomo_name: "Piazza del Duomo", baroque: "Barock",
+      duomo_desc: "Der spektakulärste geschlossene Platz Italiens. Kathedrale, Glockenturm, Bischofspalast und Seminar aus Lecce-Stein. Magisch bei Sonnenuntergang und nachts beleuchtet.",
+      duomo_tip: "<b>Tipp:</b> kurz vor Sonnenuntergang ankommen. Das goldene Licht auf dem Stein ist unvergesslich.",
+      meta_santacroce: "🚶 1,8 km",
+      santacroce_name: "Basilica di Santa Croce",
+      leccese_baroque: "Lecce-Barock", century_16_17: "16.-17. Jh.",
+      santacroce_desc: "Ein absolutes Meisterwerk des Lecce-Barocks. Die Fassade ist eines der meistfotografierten Denkmäler Süditaliens: zwei Jahrhunderte Steinmetze, eine Symphonie aus Stein.",
+      santacroce_tip: "<b>Tipp:</b> betrachten Sie die Fassade im Detail — Tiere, Monster, esoterische Symbole zwischen den Verzierungen versteckt.",
+      meta_anfiteatro: "🚶 1,9 km",
+      anfiteatro_name: "Römisches Amphitheater &amp; Piazza Sant'Oronzo",
+      roman_era: "Römische Zeit", century_2: "2. Jh. n. Chr.",
+      anfiteatro_desc: "Das römische Amphitheater (2. Jh. n. Chr.) teilweise im Stadtzentrum freigelegt, neben der Säule von Sant'Oronzo. Perfektes Foto von Vergangenheit trifft Gegenwart.",
+      anfiteatro_tip: "<b>Tipp:</b> abends gibt es oft Kulturveranstaltungen und Konzerte in der Arena. Stadtkalender prüfen.",
+      badge_hidden: "Geheimtipp", meta_castello: "🚶 2,1 km",
+      castello_name: "Schloss Karl V.",
+      century_16: "16. Jh.", exhibitions: "Ausstellungen",
+      castello_desc: "Die Festung aus dem 16. Jahrhundert, von Karl V. in Auftrag gegeben, schützt die Stadt. Beherbergt Wechselausstellungen und das MUST (Historisches Museum).",
+      castello_tip: "<b>Tipp:</b> im Sommer wird der Innenhof zu einem magischen Ort für Abendkonzerte.",
+      badge_beach: "Strand", meta_orso: "🚗 30 km · 35 Min.",
+      orso_name: "Torre dell'Orso",
+      adriatic: "Adriaküste", white_sand: "Weißer Sand",
+      orso_desc: "Feiner weißer Sand, kristallklares Meer, die \"Zwei Schwestern\"-Felsen. Der Symbolstrand des adriatischen Salento.",
+      orso_tip: "<b>Tipp:</b> in der Hochsaison vor 9 Uhr ankommen, um zu parken. Lido oder freier Strand, Sie entscheiden.",
+      meta_otranto: "🚗 45 km · 50 Min.",
+      otranto_name: "Otranto &amp; Baia dei Turchi",
+      seaside_town: "Hafenstadt", bay: "Naturbucht",
+      otranto_desc: "Weiße befestigte Stadt an der Adriaküste + eine der schönsten Buchten Italiens, durch einen Pinienwald erreichbar. Klares Wasser, Sand- und Felsgrund.",
+      otranto_tip: "<b>Tipp:</b> morgens Otranto-Zentrum besuchen (Kathedrale, mittelalterliches Mosaik, Schloss), nachmittags an den Strand.",
+      badge_top: "Top", meta_prosciutto: "🚗 60 km · 1h",
+      prosciutto_name: "Punta Prosciutto",
+      ionian: "Ionische Küste", caribbean_sea: "Karibikähnliches Meer",
+      prosciutto_desc: "Die \"Karibik\" des Salento. Flaches Wasser, sehr feiner weißer Sand, türkisfarbenes Meer. Der beliebteste ionische Strand.",
+      prosciutto_tip: "<b>Tipp:</b> früher Morgen oder später Nachmittag in der Hochsaison. Das warme Sonnenuntergangslicht ist postkartenwürdig.",
+      badge_charm: "Stadt", meta_gallipoli: "🚗 40 km · 45 Min.",
+      gallipoli_name: "Altstadt von Gallipoli",
+      fortified_island: "Befestigte Insel", sunset: "Sonnenuntergänge",
+      gallipoli_desc: "Die befestigte Insel, Altstadt auf einer durch eine Brücke verbundenen Insel. Weiße Gassen, barocke Kirchen, Mauern am Meer. Magisch bei Sonnenuntergang.",
+      gallipoli_tip: "<b>Tipp:</b> Aperitif bei Sonnenuntergang auf den Mauern der Altstadt, dann Fischabendessen in einem der Hafenrestaurants.",
+      protip_bike_label: "Inklusive Service",
+      protip_bike_text: "🚲 Im Haus stehen <b>Fahrräder</b> und ein <b>kostenloser Flughafentransfer</b> zur Verfügung: fragen Sie den Gastgeber. Lecce ist perfekt mit dem Rad.",
+
+      around_eyebrow: "Alles in der Nähe",
+      around_title: 'Nützliche <span class="light">Services</span>.',
+      around_banner_eyebrow: "Stadtviertel",
+      around_banner_title: "Alles 5 Minuten<br>zu Fuß entfernt.",
+      around_cat1: "Täglich", around_cat2: "Verkehr",
+      supermarket_label: "Nächster Supermarkt",
+      supermarket_value: "[NAME SUPERMARKT]<small>[XXX m zu Fuß · Öffnungszeiten]</small>",
+      pharmacy_label: "Apotheke",
+      pharmacy_value: "[NAME APOTHEKE]<small>[XXX m · Nachtdienst verfügbar]</small>",
+      atm_label: "Geldautomat",
+      atm_value: "[BANK + ADRESSE]<small>[XXX m zu Fuß]</small>",
+      breakfast_label: "Bar zum Frühstücken",
+      breakfast_value: "Pasticceria Natale<small>1,5 km · Pasticciotto + Kaffee 3€</small>",
+      station_label: "Bahnhof Lecce",
+      station_value: "2,3 km · 8 Min. mit Taxi<small>Frecce nach Bari (1h30), Rom (5h)</small>",
+      taxi_label: "Funktaxi Lecce",
+      taxi_value: "+39 0832 247978<small>24h Service · Altstadt in 10 Min.</small>",
+      airport_label: "Flughafen Brindisi",
+      airport_value: "42 km · 40 Min. mit Auto<small>Kostenloser Shuttle auf Anfrage — fragen Sie den Gastgeber</small>",
+      bike_label: "Fahrradverleih",
+      bike_value: "Im Haus verfügbar<small>Kostenloser Service · Fragen Sie den Gastgeber</small>",
+
+      emerg_eyebrow: "Im Notfall",
+      emerg_title: 'Wichtige <span class="light">Nummern</span>.',
+      emerg_112: "Einheitliche Notrufnummer", emerg_118: "Krankenwagen",
+      emerg_115: "Feuerwehr", emerg_113: "Polizei",
+      emerg_cat_health: "Gesundheit", emerg_cat_house: "Arancio e Limone",
+      er_label: "Notaufnahme",
+      er_value: "Ospedale Vito Fazzi<small>P.zza Filippo Muratore · 4 km · 8 Min. mit Auto</small>",
+      pharm24_label: "24h-Apotheke",
+      pharm24_value: "Apotheke mit Nachtdienst<small>Siehe www.federfarma.it/lecce</small>",
+      host_label: "Ihr Gastgeber",
+      host_value: "[NAME] · [TELEFON]<small>Direkter WhatsApp · Antwortet schnell</small>",
+      power_label: "Sicherungskasten",
+      power_value: "Im Eingang<small>Schalter zurücksetzen. Wenn weiter, Gastgeber anrufen</small>",
+      keys_label: "Schlüssel verloren",
+      keys_value: "Sofort den Gastgeber kontaktieren<small>WhatsApp ist am schnellsten</small>",
+
+      footer_credit: "Guide erstellt für <b>Arancio e Limone</b><br>Lecce · Apulien · Italien",
+      toast_copied: "kopiert"
+    }
+  };
+
+  let currentLang = 'it';
+
+  function setLang(lang) {
+    if (!I18N[lang]) return;
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (I18N[lang][key] !== undefined) {
+        el.innerHTML = I18N[lang][key];
+      }
+    });
+
+    try { localStorage.setItem('guide_lang', lang); } catch(e) {}
+  }
+
+  function initLang() {
+    let saved;
+    try { saved = localStorage.getItem('guide_lang'); } catch(e) {}
+    if (saved && I18N[saved]) { setLang(saved); return; }
+    const browserLang = (navigator.language || 'it').slice(0,2).toLowerCase();
+    if (I18N[browserLang]) setLang(browserLang);
+    else setLang('it');
+  }
+
+  // ====== TAB NAVIGATION ======
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const btn = document.querySelector(`.tab[data-tab="${id}"]`);
+    if (btn) {
+      btn.classList.add('active');
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => showTab(tab.dataset.tab));
+  });
+
+  // ====== ACCORDION ======
+  function toggleAcc(btn) { btn.parentElement.classList.toggle('open'); }
+
+  // ====== COPY TO CLIPBOARD ======
+  function copyText(text, btn) {
+    const success = () => {
+      btn.textContent = '✓ ' + (currentLang === 'en' ? 'Copied' : currentLang === 'de' ? 'Kopiert' : 'Copiato');
+      btn.classList.add('copied');
+      showToast(`"${text}" ${I18N[currentLang].toast_copied}`);
+      setTimeout(() => {
+        btn.textContent = I18N[currentLang].copy;
+        btn.classList.remove('copied');
+      }, 2000);
+    };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(success).catch(() => fallback(text, success));
+    } else { fallback(text, success); }
+  }
+  function fallback(text, success) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); success(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  // ====== TOAST ======
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ====== LIGHTBOX ======
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('show');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('show');
+  }
+
+  // ====== IMAGE FALLBACK ======
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', () => {
+      const wrap = img.parentElement;
+      img.style.display = 'none';
+      if (wrap) wrap.style.background = 'linear-gradient(135deg, #FFF1E6 0%, #F97316 100%)';
+    });
+  });
+
+  // ====== INIT ======
+  initLang();
+
+</script>
+
+</body>
+</html>
